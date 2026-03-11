@@ -1,0 +1,1422 @@
+```html
+<!-- PAGE: 퍼미션 DB 판매 랜딩페이지 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보험 설계사 퍼미션 DB 구매 | 큐브마케팅 - 자체 생산 월 5,000건</title>
+  <meta name="description" content="결번·중복 없는 고품질 퍼미션 DB. 자체 콜센터 매월 5,000건 생산, 당일 전산 배정, 지역 선택, 불량 즉시 교체. 태아보험 DB 45,000원, 일반 퍼미션 90,000원, 실버 70,000원. 최소 10건부터 신청.">
+  <meta name="keywords" content="퍼미션DB, 보험DB구매, 설계사DB, 보험설계사DB, 태아보험DB, 2차퍼미션DB, 실버DB, DB업체, 큐브마케팅">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --text-black: #1A1A1A;
+      --text-dark: #333333;
+      --text-gray: #666666;
+      --text-light: #999999;
+      --text-muted: #BCBCBC;
+      --bg-white: #FFFFFF;
+      --bg-light: #F5F5F5;
+      --bg-dark: #2D2D2D;
+      --bg-black: #1A1A1A;
+      --border-light: #E0E0E0;
+      --border-default: #D0D0D0;
+      --placeholder-bg: #E0E0E0;
+      --placeholder-icon: #BCBCBC;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', sans-serif;
+      color: var(--text-gray);
+      line-height: 1.6;
+      background: var(--bg-white);
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; font-family: inherit; background: none; }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary {
+      background: var(--text-black);
+      color: #FFFFFF;
+      border: 1px solid var(--text-black);
+    }
+    .btn-secondary {
+      background: var(--bg-white);
+      color: var(--text-black);
+      border: 1px solid var(--border-default);
+    }
+
+    /* Typography */
+    .section-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-black);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-gray);
+      line-height: 1.7;
+      max-width: 640px;
+    }
+    .text-center { text-align: center; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+
+    /* Image Placeholder */
+    .img-placeholder {
+      background: var(--placeholder-bg);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .img-placeholder svg {
+      color: var(--placeholder-icon);
+      width: 48px;
+      height: 48px;
+    }
+
+    /* Icon Box */
+    .icon-box {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin: 0 auto 20px;
+    }
+    .icon-box svg {
+      width: 32px;
+      height: 32px;
+      color: var(--text-dark);
+    }
+
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-white);
+      border-bottom: 1px solid var(--border-light);
+      transition: all 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(255,255,255,0.95);
+      box-shadow: var(--shadow-sm);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: var(--text-black);
+    }
+    .nav-links a.cta-link {
+      color: var(--text-black);
+      font-weight: 600;
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .nav-toggle svg {
+      width: 24px;
+      height: 24px;
+      color: var(--text-dark);
+    }
+
+    /* Hero Dark */
+    .hero-dark {
+      padding: 140px 0 100px;
+      background: var(--bg-dark);
+      text-align: center;
+      position: relative;
+    }
+    .hero-dark .section-title {
+      color: #FFFFFF;
+      font-size: 48px;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+    .hero-dark .section-desc {
+      color: rgba(255,255,255,0.7);
+      font-size: 18px;
+      margin: 0 auto 48px;
+      max-width: 700px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      max-width: 800px;
+      margin: 60px auto 0;
+    }
+    .stat-item {
+      text-align: center;
+    }
+    .stat-number {
+      font-size: 40px;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+    .hero-dark .btn-primary {
+      background: #FFFFFF;
+      color: var(--text-black);
+      border-color: #FFFFFF;
+      padding: 16px 36px;
+      font-size: 16px;
+    }
+    .microcopy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 12px;
+    }
+
+    /* Testimonials */
+    .testimonial-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .testimonial-card {
+      padding: 32px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+    }
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--placeholder-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .testimonial-avatar svg {
+      width: 24px;
+      height: 24px;
+      color: var(--placeholder-icon);
+    }
+    .testimonial-info {
+      flex: 1;
+    }
+    .testimonial-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-black);
+      margin-bottom: 2px;
+    }
+    .testimonial-role {
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .testimonial-stars svg {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      fill: var(--text-muted);
+    }
+    .testimonial-text {
+      font-size: 15px;
+      color: var(--text-dark);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .testimonial-tag {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+
+    /* Benefits */
+    .benefits-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .benefit-card {
+      padding: 40px 32px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .benefit-card .icon-box {
+      margin-bottom: 24px;
+    }
+    .benefit-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 12px;
+    }
+    .benefit-desc {
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    /* Products */
+    .products-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .product-card {
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-white);
+      position: relative;
+    }
+    .product-card.featured {
+      border-color: var(--text-black);
+    }
+    .product-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 6px 16px;
+      background: var(--text-black);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+    }
+    .product-header {
+      padding: 32px 32px 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .product-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-light);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .product-name {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .product-price {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 4px;
+    }
+    .product-price-unit {
+      font-size: 15px;
+      color: var(--text-gray);
+    }
+    .product-min {
+      font-size: 14px;
+      color: var(--text-light);
+      margin-top: 8px;
+    }
+    .product-body {
+      padding: 32px;
+    }
+    .product-features {
+      margin-bottom: 24px;
+    }
+    .product-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    .product-feature svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-black);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .product-recommend {
+      padding: 16px;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      color: var(--text-gray);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .product-recommend strong {
+      color: var(--text-black);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .product-card .btn {
+      width: 100%;
+      justify-content: center;
+    }
+    .products-notice {
+      max-width: 800px;
+      margin: 40px auto 0;
+      padding: 24px;
+      background: var(--bg-light);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      color: var(--text-gray);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    /* Process */
+    .process-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+    .step-number {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .step-icon-wrap {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: var(--bg-white);
+      border: 2px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-icon-wrap svg {
+      width: 32px;
+      height: 32px;
+      color: var(--text-dark);
+    }
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-gray);
+      line-height: 1.6;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 80px 0;
+      background: var(--bg-white);
+    }
+    .faq-list {
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+    .faq-question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-black);
+      text-align: left;
+      cursor: pointer;
+    }
+    .faq-question svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text-light);
+      flex-shrink: 0;
+      transition: transform 0.2s;
+    }
+    .faq-item.is-open .faq-question svg {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 0 24px;
+      font-size: 15px;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+    .faq-item.is-open .faq-answer {
+      display: block;
+    }
+
+    /* CTA Form */
+    .cta-form-section {
+      padding: 80px 0;
+      background: var(--bg-light);
+    }
+    .form-wrapper {
+      max-width: 700px;
+      margin: 48px auto 0;
+      padding: 48px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+    .form-group {
+      margin-bottom: 24px;
+    }
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-black);
+      margin-bottom: 8px;
+    }
+    .form-label .required {
+      color: var(--text-light);
+      margin-left: 4px;
+    }
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      color: var(--text-dark);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--text-black);
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    .form-checkbox-group {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .form-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .form-checkbox input {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .form-checkbox label {
+      font-size: 14px;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .form-microcopy {
+      font-size: 13px;
+      color: var(--text-light);
+      text-align: center;
+      margin-top: 12px;
+    }
+    .contact-alt {
+      margin-top: 32px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .contact-alt-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .contact-alt-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .contact-alt-item svg {
+      width: 18px;
+      height: 18px;
+      color: var(--text-gray);
+    }
+    .trust-badges {
+      margin-top: 32px;
+      padding: 24px;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .trust-badge:last-child {
+      margin-bottom: 0;
+    }
+    .trust-badge svg {
+      width: 20px;
+      height: 20px;
+      color: var(--text-black);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 60px 0 32px;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-light);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .footer-brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .footer-info {
+      font-size: 14px;
+      color: var(--text-gray);
+      line-height: 1.8;
+    }
+    .footer-info div {
+      margin-bottom: 6px;
+    }
+    .footer-col-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-black);
+      margin-bottom: 16px;
+    }
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: var(--text-gray);
+      padding: 6px 0;
+      transition: color 0.2s;
+    }
+    .footer-col a:hover {
+      color: var(--text-black);
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .footer-bottom a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .footer-bottom a:hover {
+      color: var(--text-dark);
+    }
+
+    /* Top Button */
+    .top-button {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--text-black);
+      color: #FFFFFF;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: opacity 0.2s;
+      z-index: 99;
+    }
+    .top-button:hover {
+      opacity: 0.85;
+    }
+    .top-button.visible {
+      display: flex;
+    }
+    .top-button svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg-white);
+        flex-direction: column;
+        gap: 0;
+        border-top: 1px solid var(--border-light);
+        box-shadow: var(--shadow-md);
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .nav-links a {
+        padding: 16px 24px;
+        border-bottom: 1px solid var(--border-light);
+      }
+      .nav-toggle {
+        display: block;
+      }
+
+      .section-title {
+        font-size: 28px;
+      }
+
+      .hero-dark {
+        padding: 100px 0 80px;
+      }
+      .hero-dark .section-title {
+        font-size: 32px;
+      }
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .form-wrapper {
+        padding: 32px 24px;
+      }
+      .form-checkbox-group {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+      }
+
+      .top-button {
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="page_01.html" class="nav-logo">큐브마케팅</a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#reviews">후기</a>
+          <a href="#benefits">혜택 패키지</a>
+          <a href="#products">상품 라인업</a>
+          <a href="#process">신청 방법</a>
+          <a href="#faq">FAQ</a>
+          <a href="#apply" class="cta-link">DB 신청</a>
+        </nav>
+        <button class="nav-toggle" id="navToggle">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Section 1: Hero -->
+    <section class="hero-dark">
+      <div class="container">
+        <h1 class="section-title">결번, 중복, 관심 없는 DB —<br>이제 그만 사세요.</h1>
+        <p class="section-desc">자체 콜센터에서 매월 5,000건 직접 생산합니다. 당일 전산 배정, 지역 선택, 불량 즉시 교체.</p>
+        <a href="#apply" class="btn btn-primary">DB 신청하기 ↓</a>
+        <p class="microcopy">최소 10건부터 신청 가능합니다</p>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">5,000+</div>
+            <div class="stat-label">자체 콜센터 DB 생산량 (월)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">당일 배정</div>
+            <div class="stat-label">전산 실시간 배정</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">전국 5개 권역</div>
+            <div class="stat-label">지역 선택 가능</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Testimonials -->
+    <section class="testimonial-section" id="reviews">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">"전에 쓰던 DB는 10건 중 3건이 결번이었습니다."</h2>
+          <p class="section-desc mx-auto">큐브마케팅 DB로 바꾼 설계사들의 실제 이야기입니다.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">김○○ 설계사</div>
+                <div class="testimonial-role">GA 소속 / 5년차</div>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-text">이전 업체는 10건 사면 3건이 결번, 2건은 이미 다른 설계사가 연락한 번호였습니다. 큐브마케팅으로 바꾸고 나서 결번이 거의 없고, 혹시 있으면 바로 교체해 줍니다. 접촉률 자체가 달라졌어요.</p>
+            <span class="testimonial-tag">2차 퍼미션 일반</span>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">박○○ FC</div>
+                <div class="testimonial-role">DA 소속 / 2년차</div>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-text">DB만 덜렁 주는 데가 대부분인데, 여기는 첫 콜 스크립트까지 같이 줍니다. 태아보험 DB 받으면서 산모님 대상 스크립트 받았는데, 거절률이 확 줄었습니다.</p>
+            <span class="testimonial-tag">태아보험 DB</span>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">이○○ 설계사</div>
+                <div class="testimonial-role">개인 영업 / 7년차</div>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-text">거절당하면 혼자 끙끙 앓았는데, 단톡방에 상황 올리면 바로 대응 방법 알려줍니다. DB 업체에서 이런 서비스까지 해주는 건 처음입니다.</p>
+            <span class="testimonial-tag">2차 퍼미션 일반</span>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-header">
+              <div class="testimonial-avatar">
+                <i data-lucide="user"></i>
+              </div>
+              <div class="testimonial-info">
+                <div class="testimonial-name">정○○ 팀장</div>
+                <div class="testimonial-role">GA 소속 / 10년차</div>
+              </div>
+            </div>
+            <div class="testimonial-stars">
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+              <i data-lucide="star"></i>
+            </div>
+            <p class="testimonial-text">팀원 15명한테 2차 퍼미션 DB 넣어봤습니다. 전산으로 실시간 배정되니까 중복이 없고, 지역 지정도 되니까 동선 관리가 됩니다. 팀 전체 접촉률이 올라갔습니다.</p>
+            <span class="testimonial-tag">2차 퍼미션 일반</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Benefits -->
+    <section class="benefits-section" id="benefits">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB만 드리는 게 아닙니다.</h2>
+          <p class="section-desc mx-auto">구매하시면 이 모든 것을 함께 받으실 수 있습니다.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="icon-box">
+              <i data-lucide="file-text"></i>
+            </div>
+            <h3 class="benefit-title">구매 DB 맞춤형 '골든 스크립트'</h3>
+            <p class="benefit-desc">구매하신 DB 성격에 딱 맞는 첫 콜 대본을 함께 드립니다. 태아보험 DB면 산모님 맞춤 오프닝, 실버 DB면 어르신 응대 스크립트 — DB 유형별로 검증된 대본이 준비되어 있습니다.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="icon-box">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <h3 class="benefit-title">불량 DB 즉시 교체</h3>
+            <p class="benefit-desc">결번, 본인 아님, 외국인, 유병력자(3년 이내 암·뇌·심장질환), 현재 입원 중, 설계사 본인 및 직계가족 — 배정 후 10일 이내 A/S 신청하시면 즉시 교체해 드립니다.</p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="icon-box">
+              <i data-lucide="message-circle"></i>
+            </div>
+            <h3 class="benefit-title">1:1 거절 대응 단톡방 입장권</h3>
+            <p class="benefit-desc">현장에서 막히는 거절 상황, 단톡방에 질문하면 14년 금융업계 경력의 전문가가 직접 답변드립니다. 혼자 고민하지 마세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Products -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">내 영업 스타일에 맞는 DB를 고르세요.</h2>
+          <p class="section-desc mx-auto">전국 지역 선정 가능 — 수도권(서울·경기·인천) / 강원도 / 충청도 / 전라도 / 경상도</p>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-header">
+              <p class="product-label">산모 특화</p>
+              <h3 class="product-name">태아보험 DB</h3>
+              <div class="product-price">45,000원 <span class="product-price-unit">/ 건</span></div>
+              <p class="product-min">최소 주문: 전국 10건부터</p>
+            </div>
+            <div class="product-body">
+              <div class="product-features">
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>큐브마케팅 자체 행사 진행으로 발생한 DB</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>임신 20주 미만 산모님 대상</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>신생아 5종 선물 포함 (고객 유입 시 제공)</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>지역 선정 가능</span>
+                </div>
+              </div>
+              <div class="product-recommend">
+                <strong>추천 대상</strong>
+                태아보험·어린이보험 전문 설계사, 산모 대상 영업을 주로 하시는 분
+              </div>
+              <a href="#apply" class="btn btn-primary">태아보험 DB 신청 ↓</a>
+            </div>
+          </div>
+
+          <div class="product-card featured">
+            <div class="product-badge">BEST</div>
+            <div class="product-header">
+              <p class="product-label">인기</p>
+              <h3 class="product-name">2차 퍼미션 일반 DB</h3>
+              <div class="product-price">90,000원 <span class="product-price-unit">/ 건</span></div>
+              <p class="product-min">최소 주문: 10건부터</p>
+            </div>
+            <div class="product-body">
+              <div class="product-features">
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>고품질 2차 퍼미션 DB</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>당일 전산 배정</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>지역 선정 가능</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>개인 아이디/패스워드 발급, 큐브마케팅 전산(비즈맥스)으로 실시간 배정</span>
+                </div>
+              </div>
+              <div class="product-recommend">
+                <strong>추천 대상</strong>
+                종합보험·건강보험 등 일반 성인 대상 영업을 하시는 설계사분
+              </div>
+              <a href="#apply" class="btn btn-primary">일반 퍼미션 DB 신청 ↓</a>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-header">
+              <p class="product-label">가성비</p>
+              <h3 class="product-name">실버 퍼미션 DB</h3>
+              <div class="product-price">70,000원 <span class="product-price-unit">/ 건</span></div>
+              <p class="product-min">최소 주문: 10건부터</p>
+            </div>
+            <div class="product-body">
+              <div class="product-features">
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>66~70세 실버 고객 대상 퍼미션 DB</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>당일 전산 배정</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>지역 선정 가능</span>
+                </div>
+                <div class="product-feature">
+                  <i data-lucide="check"></i>
+                  <span>일반 퍼미션 대비 20,000원 저렴</span>
+                </div>
+              </div>
+              <div class="product-recommend">
+                <strong>추천 대상</strong>
+                실버보험·간병보험·실손 전환 등 시니어 시장을 공략하시는 설계사분
+              </div>
+              <a href="#apply" class="btn btn-primary">실버 DB 신청 ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="products-notice">
+          모든 DB는 전산 실시간 배정됩니다. 구매 시 개인 아이디/패스워드가 발급되며, 큐브마케팅 전산 시스템에서 직접 확인하실 수 있습니다.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Process -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">신청부터 DB 수령까지,<br>영업일 기준 3일이면 끝납니다.</h2>
+          <p class="section-desc mx-auto">복잡한 절차 없이 빠르게 진행됩니다.</p>
+        </div>
+
+        <div class="process-steps">
+          <div class="process-step">
+            <p class="step-number">STEP 01</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="clipboard"></i>
+            </div>
+            <h3 class="step-title">DB 신청하기</h3>
+            <p class="step-desc">아래 신청서를 작성해 주세요. 이름, 연락처, 소속, 희망 DB 등급과 수량만 입력하시면 됩니다.</p>
+          </div>
+
+          <div class="process-step">
+            <p class="step-number">STEP 02</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="phone"></i>
+            </div>
+            <h3 class="step-title">담당자 안내 연락</h3>
+            <p class="step-desc">영업일 기준 24시간 내 담당자가 직접 연락드립니다. 상품 상세, 지역 선정, 수량 조정 등 궁금한 점을 안내받으세요.</p>
+          </div>
+
+          <div class="process-step">
+            <p class="step-number">STEP 03</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="credit-card"></i>
+            </div>
+            <h3 class="step-title">DB 금액 입금</h3>
+            <p class="step-desc">안내받은 계좌로 결제 금액을 입금해 주세요.</p>
+          </div>
+
+          <div class="process-step">
+            <p class="step-number">STEP 04</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="check-circle"></i>
+            </div>
+            <h3 class="step-title">입금 확인 및 주문 확정</h3>
+            <p class="step-desc">입금 확인 후 주문 확정 안내를 드립니다.</p>
+          </div>
+
+          <div class="process-step">
+            <p class="step-number">STEP 05</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="send"></i>
+            </div>
+            <h3 class="step-title">DB + 스크립트 + 강의 발송</h3>
+            <p class="step-desc">영업일 기준 1~2일 내 DB가 전산 배정되고, 맞춤 골든 스크립트와 강의 자료가 함께 발송됩니다.</p>
+          </div>
+
+          <div class="process-step">
+            <p class="step-number">STEP 06</p>
+            <div class="step-icon-wrap">
+              <i data-lucide="refresh-cw"></i>
+            </div>
+            <h3 class="step-title">DB A/S</h3>
+            <p class="step-desc">불량 DB 발견 시 배정 후 10일 이내 A/S를 신청하시면 즉시 교체해 드립니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">DB 구매 전,<br>가장 많이 물어보시는 질문입니다.</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button class="faq-question">
+              결번이나 중복 DB가 나오면 어떻게 되나요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              결번, 본인 아님, 외국인, 설계사 본인 및 직계가족, 유병력자(3년 이내 암·뇌·심장질환), 현재 입원 중인 고객, 숨은 보험금으로 유입된 고객 — 이 경우 배정 후 10일 이내에 A/S를 신청하시면 즉시 교체해 드립니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              최소 몇 건부터 구매할 수 있나요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              모든 상품 공통 최소 10건부터 신청 가능합니다. 태아보험 DB는 전국 10건, 2차 퍼미션(일반/실버)은 10건 단위입니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              원하는 지역만 선택할 수 있나요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              네. 전국 5개 권역 중 선택 가능합니다 — 수도권(서울·경기·인천), 강원도, 충청도, 전라도, 경상도. 신청 시 희망 지역을 알려주시면 해당 지역 DB로 배정됩니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              DB는 어떻게 받나요? 엑셀 파일인가요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              2차 퍼미션 DB는 구매 시 개인 아이디/패스워드가 발급되며, 큐브마케팅 전산 시스템(비즈맥스)에 접속하여 실시간으로 배정받으실 수 있습니다. 태아보험 DB는 담당자 안내에 따라 전달됩니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              다른 DB 업체에서 큐브마케팅으로 옮기려면 별도 절차가 있나요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              별도 절차 없습니다. 신청 폼 작성 → 담당자 안내 → 입금 → DB 배정, 이 과정이 전부입니다. 기존 업체와의 계약이 끝나지 않았더라도 큐브마케팅 DB를 병행 사용하시는 분도 많습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              DB 환불이 가능한가요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              DB 특성상 배정 완료된 건에 대한 환불은 어렵습니다. 대신 불량 DB는 A/S 조건에 해당하면 10일 이내 교체해 드리며, 교체 조건에 해당하지 않는 경우 담당자에게 개별 문의해 주세요.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              '골든 스크립트'는 어떤 건가요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              구매하신 DB 유형(태아보험/일반 퍼미션/실버)에 맞춰 첫 콜 오프닝 대본을 제공합니다. 14년 금융업계 경력의 유권상 영업이사가 직접 설계한 스크립트로, 첫 통화에서 거절당하는 확률을 줄이기 위해 만들어졌습니다.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              거절 대응 단톡방은 무료인가요?
+              <i data-lucide="chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              네. DB를 구매하신 모든 설계사분께 무료로 입장권을 드립니다. 현장에서 고객이 거절할 때 바로 단톡방에 질문하시면, 전문가가 실시간으로 대응 방법을 안내해 드립니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7: CTA Form -->
+    <section class="cta-form-section" id="apply">
+      <div class="container">
+        <div class="text-center">
+          <h2 class="section-title">매월 5,000건, 자체 생산 DB —<br>지금 신청하세요.</h2>
+          <p class="section-desc mx-auto">대형 GA·DA 3곳에 납품 중인 동일한 품질의 DB를 받으실 수 있습니다.</p>
+        </div>
+
+        <div class="form-wrapper">
+          <form>
+            <div class="form-group">
+              <label class="form-label">이름 <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="이름을 입력하세요" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">연락처 <span class="required">*</span></label>
+              <input type="tel" class="form-input" placeholder="010-0000-0000" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">소속 (GA/DA명 또는 개인 영업) <span class="required">*</span></label>
+              <input type="text" class="form-input" placeholder="예: ○○GA, 개인 영업" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">희망 DB 상품 <span class="required">*</span></label>
+              <select class="form-select" required>
+                <option value="">선택하세요</option>
+                <option value="baby">태아보험 DB (45,000원/건)</option>
+                <option value="general">2차 퍼미션 일반 DB (90,000원/건)</option>
+                <option value="silver">실버 퍼미션 DB (70,000원/건)</option>
+                <option value="consult">상담 후 결정</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">희망 수량 <span class="required">*</span></label>
+              <select class="form-select" required>
+                <option value="">선택하세요</option>
+                <option value="10">10건</option>
+                <option value="20">20건</option>
+                <option value="30">30건</option>
+                <option value="50">50건 이상</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">희망 지역 (복수 선택 가능)</label>
+              <div class="form-checkbox-group">
+                <div class="form-checkbox">
+                  <input type="checkbox" id="region1" name="region">
+                  <label for="region1">수도권(서울·경기·인천)</label>
+                </div>
+                <div class="form-checkbox">
+                  <input type="checkbox" id="region2" name="region">
+                  <label for="region2">강원도</label>
+                </div>
+                <div class="form-checkbox">
+                  <input type="checkbox" id="region3" name="region">
+                  <label for="region3">충청도</label>
+                </div>
+                <div class="form-checkbox">
+                  <input type="checkbox" id="region4" name="region">
+                  <label for="region4">전라도</label>
+                </div>
+                <div class="form-checkbox">
+                  <input type="checkbox" id="region5" name="region">
+                  <label for="region5">경상도</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">기타 요청사항</label>
+              <textarea class="form-textarea" placeholder="추가로 문의하실 내용이 있다면 작성해 주세요"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-submit">DB 신청하기</button>
+            <p class="form-microcopy">영업일 기준 24시간 내 담당자가 연락드립니다.</p>
+          </form>
+
+          <div class="contact-alt">
+            <p class="contact-alt-title">빠른 상담이 필요하신가요?</p>
+            <div class="contact-alt-item">
+              <i data-lucide="phone"></i>
+              <span>010-6240-2129 (유권상 영업이사)</span>
+            </div>
+            <div class="contact-alt-item">
+              <i data-lucide="mail"></i>
+              <span>uclasscompany@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="trust-badges">
+            <div class="trust-badge">
+              <i data-lucide="check-circle"></i>
+              <span>자체 콜센터 운영 — 매월 5,000건 이상 DB 직접 생산</span>
+            </div>
+            <div class="trust-badge">
+              <i data-lucide="check-circle"></i>
+              <span>대형 GA 1사, DA 1사, GA 1사 현재 납품 중</span>
